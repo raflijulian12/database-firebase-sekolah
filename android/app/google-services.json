@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "958302142292",
+    "project_id": "test-database-sekolah",
+    "storage_bucket": "test-database-sekolah.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:958302142292:android:8732170769351d9f1fd2c1",
+        "android_client_info": {
+          "package_name": "com.example.belajar_firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDiRPElEHYkepYwR8G5uRLg2Bh7ukPlg4I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
