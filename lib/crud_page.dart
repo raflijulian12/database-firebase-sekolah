@@ -9,26 +9,22 @@ class CrudPage extends StatefulWidget {
 }
 
 class _CrudPageState extends State<CrudPage> {
-  // 🔗 COLLECTION FIRESTORE
   final CollectionReference users =
       FirebaseFirestore.instance.collection('users');
 
   final TextEditingController nameC = TextEditingController();
   final TextEditingController emailC = TextEditingController();
 
-  // CREATE & UPDATE
   Future<void> submit({String? docId}) async {
     if (nameC.text.isEmpty || emailC.text.isEmpty) return;
 
     if (docId == null) {
-      // CREATE
       await users.add({
         'name': nameC.text,
         'email': emailC.text,
         'createdAt': Timestamp.now(),
       });
     } else {
-      // UPDATE
       await users.doc(docId).update({
         'name': nameC.text,
         'email': emailC.text,
@@ -39,12 +35,10 @@ class _CrudPageState extends State<CrudPage> {
     emailC.clear();
   }
 
-  // DELETE
   Future<void> delete(String docId) async {
     await users.doc(docId).delete();
   }
 
-  // DELETE with confirmation
   Future<void> confirmDelete(String docId, String userName) async {
     final shouldDelete = await showDialog<bool>(
       context: context,
@@ -68,7 +62,6 @@ class _CrudPageState extends State<CrudPage> {
     }
   }
 
-  // FORM DIALOG
   void showForm({String? id, String? name, String? email}) {
     nameC.text = name ?? '';
     emailC.text = email ?? '';
@@ -102,7 +95,6 @@ class _CrudPageState extends State<CrudPage> {
           ElevatedButton(
             onPressed: () async {
               await submit(docId: id);
-              // Tutup dialog setelah submit
               Navigator.of(context, rootNavigator: true).pop();
             },
             child: const Text('Simpan'),
